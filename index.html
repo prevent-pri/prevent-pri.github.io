@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pragmatic Pressure Injury Prevention</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" onclick="showPage('about')">PreventPrI</a>
+  <div class="nav-links">
+    <a id="nav-about" class="active" onclick="showPage('about')">About</a>
+    <a id="nav-team" onclick="showPage('team')">Team</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Pragmatic Pressure Injury Prevention</h1>
+    <p class="hero-sub">Automated thermography-based early detection of pressure injuries to support nursing workflows in clinical settings.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT PAGE
+═══════════════════════════════════════════ -->
+<div id="about" class="panel active">
+<div class="container">
+  <div class="page-section">
+    <h2 class="section-heading">Study Overview</h2>
+    <div class="section-rule"></div>
+    <div class="badge-row">
+      <a class="funder-badge" href="https://www.nih.gov" target="_blank">NIH</a>
+      <a class="funder-badge" href="https://www.nibib.nih.gov" target="_blank">NIBIB</a>
+      <a class="funder-badge grant" href="https://reporter.nih.gov/search/z-LkECUPHkenQZCoD4QKfA/project-details/11220643" target="_blank">#1R01EB036579</a>
+    </div>
+    <div class="abstract-body">
+      <p>The incidence rates of pressure injuries (PrIs) are on the rise, intensifying the workload for nurses, leading to bad outcomes for patients, and increased healthcare costs. Individuals whose pressure injuries are not detected early go on to face longer hospital stays, more severe infection, reduced wellbeing, and, in some cases, premature death.</p>
+      <p>Overburdened nurses are dealing with sicker patients, more patient care, and documentation requirements on admission. This leaves less time for skin checks, making the already difficult challenge of detecting pressure injuries even more challenging. Clinical practice guidelines recommend technological supplementation of visual and manual skin inspections, but few facilities have adopted these methods.</p>
+      <p>Thermal imaging (thermography) shows potential for the early detection of PrIs but there is a critical need to thoroughly evaluate its performance across all patients. Streamlined implementation of thermography is also critical to its adoption in clinical practice. Without an automated bedside interpretation, there is no clear feedback loop to motivate further skin inspection or guide interventions.</p>
+      <p>Our project's overall goal is to increase early detection of PrIs using an automated, nursing-informed solution to improve the use of thermography in the usual clinical workflow. We will accomplish this by collecting and validating a robust and balanced dataset of thermal and optical images containing more than 600 PrI-susceptible patients, more than 100 of whom have PrIs. We will then build and assess an automated, balanced, and robust PrI detection solution using deep learning models. A Nursing Advisory Board will participate in the entire study, guiding all decisions and ensuring clinical relevance and external validity of our work.</p>
+    </div>
+  </div>
+  <div class="page-section">
+    <h2 class="section-heading">Contact</h2>
+    <div class="section-rule"></div>
+    <p style="color:var(--slate);font-size:0.95rem;">For more information, please contact <strong style="color:var(--navy-mid);">sharoneve [at] emory [dot] edu</strong>.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TEAM PAGE
+═══════════════════════════════════════════ -->
+<div id="team" class="panel">
+<div class="container">
+
+  <!-- University Investigators -->
+  <div class="page-section">
+    <h2 class="section-heading">University Investigators</h2>
+    <div class="section-rule"></div>
+    <div class="subsection-label">Principal Investigators</div>
+    <div class="pi-grid" id="pi-grid"></div>
+    <div class="subsection-label">Study Coordinators</div>
+    <div class="member-grid" id="coordinators-grid"></div>
+    <div class="subsection-label">Other Team Members</div>
+    <div class="member-grid" id="other-grid"></div>
+    <div class="subsection-label">Student Members</div>
+    <div class="member-grid" id="students-grid"></div>
+  </div>
+
+  <!-- Clinical Site PIs -->
+  <div class="page-section">
+    <h2 class="section-heading">Clinical Site PIs</h2>
+    <div class="section-rule"></div>
+    <div id="clinical-sites"></div>
+  </div>
+
+  <!-- Advisory Board -->
+  <div class="page-section">
+    <h2 class="section-heading">Advisory Board Members</h2>
+    <div class="section-rule"></div>
+    <div class="member-grid" id="advisory-grid"></div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  © 2026 Pragmatic Pressure Injury Prevention · Emory University ·
+  <a href="https://github.com/prevent-pri" target="_blank">GitHub</a>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  SITE DATA — edit this section to update the site content
+// ═══════════════════════════════════════════════════════════════
+
+const TEAM = {
+
+  // ── Principal Investigators ──────────────────────────────────
+  pis: [
+    {
+      name: "Sharon Sonenblum",
+      role: "PI",
+      photo: "assets/images/team/sharon-sonenblum.jpg",   // path relative to index.html
+      bio: "Dr. Sharon Sonenblum is an Associate Research Professor at the Nell Hodgson Woodruff School of Nursing at Emory University. She has extensive experience in assistive technology integration and pressure injury prevention research. Her work spans pressure injury etiology, behavioral factors, big data analysis, and the evaluation of prevention and detection technologies. As an alumna of the National Pressure Injury Advisory Panel Board of Directors and member of the Prophylactic Dressing Standards Initiative and Pressure Injury Early Detection Sub-committee, Dr. Sonenblum is committed to shaping industry standards while maintaining close connections with patients and clinicians."
+    },
+    {
+      name: "Joyce Ho",
+      role: "PI",
+      photo: "assets/images/team/joyce-ho.jpg",
+      bio: "Dr. Joyce Ho is an Associate Professor in Computer Science at Emory University with expertise in machine learning and data mining for health applications. Her group has conducted extensive research on pressure injury prediction, including refining case definitions for hospital-acquired pressure injuries, assessing documentation concordance, evaluating negation detection in clinical text preprocessing, and developing ensemble models to handle conflicting annotations from different case definitions. She has developed interpretable machine learning systems leveraging modern analytic techniques and large-scale processing frameworks to analyze complex health data."
+    }
+  ],
+
+  // ── Study Coordinators ───────────────────────────────────────
+  // photo: path to image file, or "" to show initials placeholder
+  coordinators: [
+    { name: "Katie Jordan",   photo: "assets/images/team/katie-jordan.jpg",    role: "", bio: "Kathleen Jordan is a Senior Research Specialist with the Emory School of Nursing Center for Data Science and received her BS in Biomedical Engineering from Georgia Tech. She has served as human subjects coordinator on studies investigating pressure injury prevention in persons with SCI/D, recruiting wheelchair users for long-term behavior monitoring clinical trials. She also brings experience in clinical translational research, including device usability and protocol development for non-clinical commercial devices as early detection tools for monitoring skin health in hospitals." },
+    { name: "Anu Subramani",  photo: "assets/images/team/anu-subramani.jpg", role: "", bio: "Annapoorani Subramani is a Clinical Research Coordinator at Emory University with a medical background and extensive experience in behavioral and social science research. She has contributed to studies spanning Alzheimer's disease prevention, intimate partner violence, mental health, infectious diseases, oncology, and long-COVID. Prior to transitioning into research, she gained over seven years of patient-centered clinical experience in India and the United Kingdom, which informs her empathetic approach to research involving diverse populations. She holds an MPH in Global Health from Emory University." }
+  ],
+
+  // ── Other Team Members ───────────────────────────────────────
+  other: [
+    { name: "Monique Bouvier",        photo: "assets/images/team/monique-bouvier.jpg",   role: "", bio: "Monique Bouvier is an Assistant Professor for Emory University, School of Nursing and a research nurse scientist for Emory Healthcare. She is working on nursing care delivery model redesign and improvements in nursing documentation. She has mentored and guided numerous frontline nurses and nurse leaders on research, evidence-based practice, and quality improvement. She obtained her PhD from the University of San Diego with her research focus on influenza-like illness and symptomatology." },
+    { name: "Judy Wawira Gichoya",    photo: "assets/images/team/judy-gichoya.jpg",   role: "", bio: "Judy Wawira Gichoya is an associate professor in the Department of Radiology and Imaging Sciences at Emory University School of Medicine. She serves as co-director in leading the Healthcare AI Innovation and Translational Informatics Lab. Trained as both an informatician and an interventional radiologist, Dr. Gichoya's research is centered around using data science to study health equity. She is the associate editor and program director for the RSNA's Radiology: Artificial Intelligence Trainee Editorial Board." },
+    { name: "Vicki Stover Hertzberg", photo: "assets/images/team/vicki-hertzberg.jpg", role: "", bio: "Dr. Hertzberg is a tenured Professor for Emory University, School of Nursing and is an internationally-recognized expert on big data and its impact on health care. She is widely known for her work measuring the social contacts in emergency departments and disease transmission on airplanes. Her research has been funded by the National Library of Medicine, National Institute of Neurological Disorders and Stroke, the National Institute of Environmental Health, and the National Institute of Allergy and Infectious Disease." },
+    { name: "Remzi Satiroglu",        photo: "assets/images/team/remzi-satiroglu.jpg", role: "", bio: "Dr. Remzi Satiroglu is a Postdoctoral Fellow at Emory University who works on integrating clinical physiology with computational data science. Building on his Ph.D. training at The University of Texas at Austin and extensive experience managing clinical trials, his current research employs automated thermography and deep learning to enhance the early detection of pressure injuries." }
+  ],
+
+  // ── Student Members ──────────────────────────────────────────
+  students: [
+    { name: "Miriam Asare-Baiden", photo: "assets/images/team/miriam-asare-baiden.jpg", role: "", bio: "Miriam Asare-Baiden is a PhD candidate in the Department of Computer Science and Informatics at Emory University. Her research focuses on applying artificial intelligence and machine learning to address challenges in nursing quality and healthcare delivery, developing data-driven methods to improve patient outcomes and promote equity for diverse populations. She also reviews for the American Medical Informatics Association, Machine Learning for Healthcare, and the Springer Cureus Journal, and mentors undergraduate students in STEM." },
+    { name: "Jake Floch",          photo: "assets/images/team/jake-floch.jpg",        role: "", bio: "Jake Floch is an undergraduate research assistant at Emory University studying Computer Science with a concentration in Artificial Intelligence and a minor in Business. His work focuses on developing data processing pipelines for thermal imaging to support the early detection of pressure injuries. He has experience building Python- and OpenCV-based tools for image analysis and automated data extraction. His broader interests include machine learning, software development, and data pipelines." }
+  ],
+
+  // ── Clinical Site PIs ────────────────────────────────────────
+  clinical_sites: [
+    {
+      site: "EUH",
+      members: [
+        { name: "Roberta Kaplow",   role: "Nurse Scientist" },
+        { name: "Kathleen Diatta",  role: "Nurse Practice Specialist and Adjunct Clinical Instructor at NHWSN" }
+      ]
+    },
+    {
+      site: "EUH Midtown",
+      members: [
+        { name: "Kim Hare",       role: "Nursing Professional Development Practitioner" },
+        { name: "Moe Taha",       role: "Clinical Nurse Practice Specialist" },
+        { name: "Ashley Hepburn", role: "Wound Ostomy Care Nurse" }
+      ]
+    }
+  ],
+
+  // ── Advisory Board ───────────────────────────────────────────
+  advisory: [
+    { name: "Lashanna Braswell",  role: "Internal Travel Team WOC RN" },
+    { name: "Lauren Flook Brown", role: "Director for WOC Program and Staffing, HAPI HACQAT co-lead" },
+    { name: "Pia Colina, RN, BSN",      role: "NeruoICU Bedside Nurse" },
+    { name: "Wanting Min",        role: "Surgical Oncology Advanced Nurse Scholar" }
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDERING — no need to edit below this line
+// ═══════════════════════════════════════════════════════════════
+
+function initials(name) {
+  return name.split(' ').map(n => n[0]).slice(0,2).join('');
+}
+
+function photoEl(src, name, size = 'chip') {
+  const div = document.createElement('div');
+  div.className = size === 'pi' ? 'pi-photo' : 'chip-photo';
+  if (src) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = name;
+    img.onerror = () => { div.removeChild(img); div.textContent = initials(name); };
+    div.appendChild(img);
+  } else {
+    div.textContent = initials(name);
+  }
+  return div;
+}
+
+// PIs
+const piGrid = document.getElementById('pi-grid');
+TEAM.pis.forEach(pi => {
+  const card = document.createElement('div');
+  card.className = 'pi-card';
+  card.appendChild(photoEl(pi.photo, pi.name, 'pi'));
+  card.innerHTML += `
+    <div class="pi-name">${pi.name}</div>
+    <div class="pi-bio">${pi.bio}</div>`;
+  piGrid.appendChild(card);
+});
+
+// Generic chip builder (with photo)
+function buildChipGrid(containerId, members) {
+  const grid = document.getElementById(containerId);
+  members.forEach(m => {
+    const chip = document.createElement('div');
+    chip.className = 'member-chip';
+    chip.appendChild(photoEl(m.photo, m.name));
+    const text = document.createElement('div');
+    text.className = 'chip-text';
+    text.innerHTML = `<div class="name">${m.name}</div>${m.role ? `<div class="role">${m.role}</div>` : ''}${m.bio ? `<div class="bio">${m.bio}</div>` : ''}`;
+    chip.appendChild(text);
+    grid.appendChild(chip);
+  });
+}
+buildChipGrid('coordinators-grid', TEAM.coordinators);
+buildChipGrid('other-grid',        TEAM.other);
+buildChipGrid('students-grid',     TEAM.students);
+
+// Clinical sites (no photos)
+const clinicalEl = document.getElementById('clinical-sites');
+TEAM.clinical_sites.forEach(site => {
+  const group = document.createElement('div');
+  group.className = 'site-group';
+  group.innerHTML = `<div class="site-label">${site.site}</div>`;
+  const grid = document.createElement('div');
+  grid.className = 'member-grid two-col';
+  site.members.forEach(m => {
+    const chip = document.createElement('div');
+    chip.className = 'member-chip no-photo';
+    chip.innerHTML = `<div class="chip-text"><div class="name">${m.name}</div>${m.role ? `<div class="role">${m.role}</div>` : ''}</div>`;
+    grid.appendChild(chip);
+  });
+  group.appendChild(grid);
+  clinicalEl.appendChild(group);
+});
+
+// Advisory board (no photos)
+const advGrid = document.getElementById('advisory-grid');
+TEAM.advisory.forEach(m => {
+  const chip = document.createElement('div');
+  chip.className = 'member-chip no-photo';
+  chip.innerHTML = `<div class="chip-text"><div class="name">${m.name}</div>${m.role ? `<div class="role">${m.role}</div>` : ''}</div>`;
+  advGrid.appendChild(chip);
+});
+
+// Navigation
+function showPage(page) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
